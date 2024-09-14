@@ -46,7 +46,7 @@ public class Main {
 			playerSpot = board.findPosition(currentPlayer);
 			board.movePlayer(currentPlayer, boardSpot);
 			playerSpot2 = board.findPosition(currentPlayer);
-			if(playerSpot.getRow() == playerSpot2.getRow() && playerSpot.getColumn() == playerSpot2.getColumn())
+			if(!(checkIllegal(playerSpot, playerSpot2)))
 			{
 				view.illegal(currentPlayer);
 				
@@ -69,6 +69,15 @@ public class Main {
 		view.display();
 		replay.close();
 		view.gameOver(currentPlayer);
+	}
+	public boolean checkIllegal(BoardPosition playerSpot, BoardPosition playerSpot2)
+	{
+		if(playerSpot.getRow() == playerSpot2.getRow() && playerSpot.getColumn() == playerSpot2.getColumn())
+		{
+			return false;
+			
+		}
+		return true;
 	}
 
 }
