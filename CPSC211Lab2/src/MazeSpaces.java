@@ -1,6 +1,6 @@
 
 public enum MazeSpaces 
 {
-	Wall,BreadCrumb,Available
+	Wall, BreadCrumb, Available
 
 }
