@@ -13,7 +13,7 @@ public class main {
 	public void go()
 	{
 		MazeSolve maze = new MazeSolve(getMazeFile());
-		maze.createMaze();
+		maze.solveMaze();
 		
 	}
 	public File getMazeFile()

@@ -6,15 +6,13 @@ import java.util.Scanner;
 public class MazeSolve 
 {
 	private File file = null;
-	private MazeSpaces[][] maze = null;
-	private MazeSpaces[][] mazeBackup = null;
 	private String out = "";
 	public MazeSolve(File file)
 	{
 		this.file = file;
 
 	}
-	public void createMaze()
+	public void solveMaze()
 	{
 		File fileOut = new File("maze.txt.out");
 		Scanner input = null;
@@ -35,8 +33,8 @@ public class MazeSolve
 		}
 		int width = input.nextInt();
 		int height = input.nextInt();
-		maze = new MazeSpaces[height][width];
-		mazeBackup = new MazeSpaces[height][width];
+		MazeSpaces[][] maze = new MazeSpaces[height][width];
+		MazeSpaces[][] mazeBackup = new MazeSpaces[height][width];
 		input.nextLine();
 		for(int i = 0; i < height; i++)
 		{
@@ -61,12 +59,13 @@ public class MazeSolve
 			int startCol = input.nextInt();
 			int endRow = input.nextInt();
 			int endCol = input.nextInt();
-			output.println(solveMaze(startRow, startCol, endRow, endCol));
+			output.println(solveAlgorithm(startRow, startCol, endRow, endCol, maze));
+			resetMaze(maze, mazeBackup);
 		}
 		output.close();
 		input.close();
 	}
-	private String solveMaze(int startR, int startC, int endR, int endC)
+	private String solveAlgorithm(int startR, int startC, int endR, int endC, MazeSpaces[][] maze)
 	{
 		String temp = "";
 		out += startR + "," + startC + "-";
@@ -80,56 +79,55 @@ public class MazeSolve
 		if(maze[startR - 1][startC] == MazeSpaces.Available)
 		{
 			maze[startR][startC] = MazeSpaces.BreadCrumb;
-			out = solveMaze(startR - 1, startC, endR, endC);
+			out = solveAlgorithm(startR - 1, startC, endR, endC, maze);
 		}
 		else if(maze[startR][startC + 1] == MazeSpaces.Available)
 		{
 			maze[startR][startC] = MazeSpaces.BreadCrumb;
-			out = solveMaze(startR , startC + 1, endR, endC);
+			out = solveAlgorithm(startR , startC + 1, endR, endC, maze);
 		}
 		else if(maze[startR + 1][startC] == MazeSpaces.Available)
 		{
 			maze[startR][startC] = MazeSpaces.BreadCrumb;
-			out = solveMaze(startR + 1, startC, endR, endC);
+			out = solveAlgorithm(startR + 1, startC, endR, endC, maze);
 		}
 		else if(maze[startR][startC - 1] == MazeSpaces.Available)
 		{
 			maze[startR][startC] = MazeSpaces.BreadCrumb;
-			out = solveMaze(startR, startC - 1, endR, endC);
+			out = solveAlgorithm(startR, startC - 1, endR, endC, maze);
 		}
 		else
 		{
 			if(maze[startR - 1][startC] == MazeSpaces.BreadCrumb)
 			{
 				maze[startR][startC] = MazeSpaces.Wall;
-				out = solveMaze(startR - 1, startC, endR, endC);
+				out = solveAlgorithm(startR - 1, startC, endR, endC, maze);
 			}
 			else if(maze[startR][startC + 1] == MazeSpaces.BreadCrumb)
 			{
 				maze[startR][startC] = MazeSpaces.Wall;
-				out = solveMaze(startR , startC + 1, endR, endC);
+				out = solveAlgorithm(startR , startC + 1, endR, endC, maze);
 			}
 			else if(maze[startR + 1][startC] == MazeSpaces.BreadCrumb)
 			{
 				maze[startR][startC] = MazeSpaces.Wall;
-				out = solveMaze(startR + 1, startC, endR, endC);
+				out = solveAlgorithm(startR + 1, startC, endR, endC, maze);
 			}
 			else if(maze[startR][startC - 1] == MazeSpaces.BreadCrumb)
 			{
 				maze[startR][startC] = MazeSpaces.Wall;
-				out = solveMaze(startR, startC - 1, endR, endC);
+				out = solveAlgorithm(startR, startC - 1, endR, endC, maze);
 			} 
 			else 
 			{
 				return "Impossible";
 			}
 		}
-		setMaze(maze);
 		temp = out;
 		out = "";
 		return temp;
 	}
-	public void setMaze(MazeSpaces maze[][])
+	private void resetMaze(MazeSpaces[][] maze, MazeSpaces[][] mazeBackup)
 	{
 		for(int i = 0; i < maze.length; i++)
 		{
