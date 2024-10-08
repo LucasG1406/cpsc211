@@ -7,13 +7,11 @@ public class MazeSolve
 {
 	private File file = null;
 	private MazeSpaces[][] maze = null;
-	private int width;
-	private int height;
+	private MazeSpaces[][] mazeBackup = null;
 	private String out = "";
 	public MazeSolve(File file)
 	{
 		this.file = file;
-		createMaze();
 
 	}
 	public void createMaze()
@@ -35,9 +33,10 @@ public class MazeSolve
 		{
 			System.out.println("Could create file " + file.getName());
 		}
-		width = input.nextInt();
-		height = input.nextInt();
+		int width = input.nextInt();
+		int height = input.nextInt();
 		maze = new MazeSpaces[height][width];
+		mazeBackup = new MazeSpaces[height][width];
 		input.nextLine();
 		for(int i = 0; i < height; i++)
 		{
@@ -47,10 +46,12 @@ public class MazeSolve
 				if(row.charAt(j) == '#')
 				{
 					maze[i][j] = MazeSpaces.Wall;
+					mazeBackup[i][j] = MazeSpaces.Wall;
 				}
 				else
 				{
 					maze[i][j] = MazeSpaces.Available;
+					mazeBackup[i][j] = MazeSpaces.Available;
 				}
 			}
 		}
@@ -65,7 +66,7 @@ public class MazeSolve
 		output.close();
 		input.close();
 	}
-	public String solveMaze(int startR, int startC, int endR, int endC)
+	private String solveMaze(int startR, int startC, int endR, int endC)
 	{
 		String temp = "";
 		out += startR + "," + startC + "-";
@@ -134,10 +135,7 @@ public class MazeSolve
 		{
 			for(int j = 0; j < maze[i].length; j++)
 			{
-				if(maze[i][j] == MazeSpaces.BreadCrumb)
-				{
-				maze[i][j] = MazeSpaces.Available;
-				}
+				maze[i][j] = mazeBackup[i][j];
 			}
 		}
 	}
