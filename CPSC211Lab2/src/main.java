@@ -43,7 +43,7 @@ public class main {
 				}
 			}
 		}
-		File fileOut = new File("maze.txt.out");
+		File fileOut = new File(file.getName() + ".out");
 		PrintWriter output = null;
 		try 
 		{
