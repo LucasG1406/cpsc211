@@ -7,6 +7,18 @@
 	{
 		createMaze(height, width);
 	}
+	public MazeSpaces[][] getMaze()
+	{
+		return maze;
+	}
+	public MazeSpaces[][] getMazeBackup()
+	{
+		return mazeBackup;
+	}
+	public MazeSpaces getMazeIndex(int i, int j)
+	{
+		return maze[i][j];
+	}
 	public void createMaze(int height, int width)
 	{
 		maze = new MazeSpaces[height][width];
@@ -87,12 +99,8 @@
 		resetMaze();
 		return temp;
 	}
-	public boolean resetMaze()
+	private void resetMaze()
 	{
-		if (maze.length == mazeBackup.length)
-		{
-			if(maze[0].length == mazeBackup[0].length)
-			{
 				for(int i = 0; i < maze.length; i++)
 				{
 					for(int j = 0; j < maze[i].length; j++)
@@ -100,17 +108,6 @@
 						maze[i][j] = mazeBackup[i][j];
 					}
 				}
-				return true;
-			}
-			else
-			{
-				return false;
-			}
-		}
-		else
-		{
-			return false;
-		}
 	}
 
 }
