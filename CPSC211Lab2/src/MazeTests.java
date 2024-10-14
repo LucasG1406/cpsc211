@@ -21,6 +21,7 @@ public class MazeTests {
 			fail("Did not check for size");
 		}
 	}
+	@Test
 	public void testResetMazeSame() 
 	{
 		File file = new File("blank");
