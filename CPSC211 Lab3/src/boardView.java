@@ -12,6 +12,7 @@ public class boardView
 	{
 		for(int i = 0; i < board.getHeight(); i++)
 		{
+			System.out.print(i + " ");
 			for(int j = 0; j < board.getWidth(); j++)
 			{
 				if(board.get(i, j).isEmpty() == true)
@@ -25,6 +26,7 @@ public class boardView
 			}
 			System.out.println();
 		}
+		System.out.println("  0123456");
 	}
 
 }

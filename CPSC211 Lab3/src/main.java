@@ -1,3 +1,4 @@
+import java.util.Scanner;
 
 public class main {
 
@@ -9,9 +10,15 @@ public class main {
 	}
 	public void go()
 	{
+		String currentPlayer = "Red";
+		Scanner scan = new Scanner(System.in);
 		LascaBoard board = new LascaBoard();
 		boardView view = new boardView(board);
-		view.display();
+		while(board.checkWinner().equals("X"))
+		{
+			view.display();
+			System.out.println(currentPlayer + " player, do you wish to move, peek, or conceed?");
+		}
 		
 	}
 

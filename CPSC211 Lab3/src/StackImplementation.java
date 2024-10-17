@@ -42,5 +42,9 @@ class StackImplementation<T> implements Stack<T>
 			return null;
 		}
 	}
+	public T elements()
+	{
+		return (T) stack.toString();
+	}
 
 }

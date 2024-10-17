@@ -34,28 +34,44 @@ public class LascaBoard
     {
     	return board[i][j];
     }
-    private void placeRedPieces()
+    public String peek(int i, int j)
     {
-    	for(int i = 0; i < 3; i++)
+    	return "Top:" + board[i][j].elements() + ":Bottom";
+    }
+    public void push(int i, int j, String str)
+    {
+    	board[i][j].push(str);
+    }
+    public String checkWinner()
+    {
+    	int redP = 0;
+    	int blackP = 0;
+    	for(int i = 0; i < board.length; i++)
 		{
 			for(int j = 0; j < board[i].length; j++)
 			{
-				if(i % 2 == 0)
+				if(board[i][j].top().equals("R"))
 				{
-					if(j % 2 == 0)
-					{
-						board[i][j].push("R");
-					}
+					redP++;
 				}
-				else
+				if(board[i][j].top().equals("B"))
 				{
-					if(j % 2 == 1)
-					{
-						board[i][j].push("R");
-					}
+					blackP++;
 				}
 			}
 		}
+    	if(redP == 0)
+    	{
+    		return "B";
+    	}
+    	else if(blackP == 0)
+    	{
+    		return "R";
+    	}
+    	else
+    	{
+    		return "X";
+    	}
     }
     private void placeBlackPieces()
     {
@@ -75,6 +91,29 @@ public class LascaBoard
 					if(j % 2 == 1)
 					{
 						board[i][j].push("B");
+					}
+				}
+			}
+		}
+    }
+    private void placeRedPieces()
+    {
+    	for(int i = 0; i < 3; i++)
+		{
+			for(int j = 0; j < board[i].length; j++)
+			{
+				if(i % 2 == 0)
+				{
+					if(j % 2 == 0)
+					{
+						board[i][j].push("R");
+					}
+				}
+				else
+				{
+					if(j % 2 == 1)
+					{
+						board[i][j].push("R");
 					}
 				}
 			}
