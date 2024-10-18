@@ -28,5 +28,20 @@ public class boardView
 		}
 		System.out.println("  0123456");
 	}
+	public void peek(int i, int j)
+	{
+		System.out.println("Top:" + board.get(i, j).elements() + ":Bottom");
+	}
+	public void gameOver(String currentPlayer)
+	{
+		if(currentPlayer.equals("Red"))
+		{
+			System.out.println("Black Wins!");
+		}
+		else if(currentPlayer.equals("Black"))
+		{
+			System.out.println("Red Wins!");
+		}
+	}
 
 }

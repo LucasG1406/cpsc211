@@ -50,11 +50,11 @@ public class LascaBoard
 		{
 			for(int j = 0; j < board[i].length; j++)
 			{
-				if(board[i][j].top().equals("R"))
+				if(board[i][j].top() == ("R"))
 				{
 					redP++;
 				}
-				if(board[i][j].top().equals("B"))
+				if(board[i][j].top() == ("B"))
 				{
 					blackP++;
 				}
@@ -62,11 +62,11 @@ public class LascaBoard
 		}
     	if(redP == 0)
     	{
-    		return "B";
+    		return "Red";
     	}
     	else if(blackP == 0)
     	{
-    		return "R";
+    		return "black";
     	}
     	else
     	{
