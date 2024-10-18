@@ -1,31 +1,31 @@
 import java.util.ArrayList;
 
-class StackImplementation<T> implements Stack<T>
+class QueueImplementation<T>
 {
-	ArrayList<T> stack = new ArrayList<T>();
+	ArrayList<T> queue = new ArrayList<T>();
 	public void push(T item) 
 	{
-		stack.add(0, item);
+		queue.add(item);
 		
 	}
 
 	public T pop() 
 	{
 		T removed = null;
-		if(stack.size() == 0)
+		if(queue.size() == 0)
 		{
 			return null;
 		}
 		else
 		{
-			removed = stack.get(0);
-			stack.remove(0);
+			removed = queue.get(0);
+			queue.remove(0);
 			return removed;
 		}
 	}
 	public boolean isEmpty() 
 	{
-		if(stack.size() == 0)
+		if(queue.size() == 0)
 		{
 			return true;
 		}
@@ -35,7 +35,7 @@ class StackImplementation<T> implements Stack<T>
 	{
 		if(isEmpty() != true)
 		{
-			return stack.get(0);
+			return queue.get(0);
 		}
 		else
 		{
@@ -44,7 +44,11 @@ class StackImplementation<T> implements Stack<T>
 	}
 	public T elements()
 	{
-		return (T) stack.toString();
+		return (T) queue.toString();
+	}
+	public int getLength()
+	{
+		return queue.size();
 	}
 
 }

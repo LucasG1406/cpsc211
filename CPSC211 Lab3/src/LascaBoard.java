@@ -1,7 +1,7 @@
 
 public class LascaBoard 
 {
-	private StackImplementation<String>[][] board = new StackImplementation[7][7];
+	private QueueImplementation<String>[][] board = new QueueImplementation[7][7];
 	
 	public LascaBoard()
 	{
@@ -14,8 +14,8 @@ public class LascaBoard
 		{
 			for(int j = 0; j < board[i].length; j++)
 			{
-				StackImplementation<String> stack = new StackImplementation<String>();
-				board[i][j] = stack;
+				QueueImplementation<String> queue = new QueueImplementation<String>();
+				board[i][j] = queue;
 			}
 		}
 		placeRedPieces();
@@ -30,7 +30,7 @@ public class LascaBoard
     {
         return board.length;
     }
-    public StackImplementation get(int i, int j)
+    public QueueImplementation get(int i, int j)
     {
     	return board[i][j];
     }
@@ -62,16 +62,62 @@ public class LascaBoard
 		}
     	if(redP == 0)
     	{
-    		return "Red";
+    		return "R";
     	}
     	else if(blackP == 0)
     	{
-    		return "black";
+    		return "B";
     	}
     	else
     	{
     		return "X";
     	}
+    }
+    public void move(int curRow, int curCol, int newRow, int newCol, String curPlay)
+    {
+    	if(checkMoveIllegal(curRow, curCol, newRow, newCol))
+    	{
+    		if(board[newRow][newCol].isEmpty())
+        	{
+    			QueueImplementation<String> temp = board[curRow][curCol];
+    			board[curRow][curCol] = board[newRow][newCol];
+    			board[newRow][newCol] = temp;
+        	}
+        	else
+        	{
+        		if(board[newRow][newCol].top().equals(curPlay))
+        		{
+        			return;
+        		}
+        		else
+        		{
+        			
+        		}
+        	}
+    	}
+    	else
+    	{
+    		return;
+    	}
+    }
+    public boolean checkPieceIllegal(int i, int j, String curPlay)
+    {
+    	if(board[i][j].top() != curPlay)
+    	{
+    		return false;
+    	}
+    	return true;
+    }
+    public boolean checkMoveIllegal(int curRow, int curCol, int newRow, int newCol)
+    {
+    	if(newRow == curRow + 1 || newRow == curRow - 1 && newRow <= 6 || newRow >= 0)
+    	{
+    		if(newCol == curCol + 1 || newCol == curCol - 1 && newCol <= 6 || newCol >= 0)
+    		{
+    			return true;
+    		}
+    	}
+    	return false;
     }
     private void placeBlackPieces()
     {

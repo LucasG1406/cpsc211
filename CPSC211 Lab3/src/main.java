@@ -10,22 +10,46 @@ public class main {
 	}
 	public void go()
 	{
-		String currentPlayer = "Red";
+		String currentPlayer = "R";
 		Scanner scan = new Scanner(System.in);
 		LascaBoard board = new LascaBoard();
 		boardView view = new boardView(board);
 		int peekRow;
 		int peekCol;
+		int curRow;
+		int curCol;
+		int newRow;
+		int newCol;
+		String ans;
 		boolean isGameOver = false;
 		while(board.checkWinner() == ("X"))
 		{
 			view.display();
 			System.out.println(currentPlayer + " player, do you wish to move(M), peek(P), or conceed(C)?");
-			String ans = scan.nextLine();
-			System.out.println(ans);
+			ans = scan.nextLine();
 			if(ans.equals("M") || ans.equals("m"))
 			{
-				
+				System.out.println("Enter row of piece you want to move: ");
+				curRow = scan.nextInt();
+				System.out.println("Enter col of piece you want to move: ");
+				curCol = scan.nextInt();
+				if(board.checkPieceIllegal(curRow, curCol, currentPlayer))
+				{
+					System.out.println("Enter row of where you want to move: ");
+					newRow = scan.nextInt();
+					System.out.println("Enter col of where you want to move: ");
+					newCol = scan.nextInt();
+					scan.nextLine();
+					if(board.checkMoveIllegal(curRow, curCol, newRow, newCol))
+					{
+						board.move(curRow, curCol, newRow, newCol, currentPlayer);
+					}
+				}
+				else
+				{
+					view.illegal();
+					scan.nextLine();
+				}
 			}
 			else if(ans.equals("P") || ans.equals("p"))
 			{
@@ -33,6 +57,7 @@ public class main {
 				peekRow = scan.nextInt();
 				System.out.println("Enter peek col:");
 				peekCol = scan.nextInt();
+				scan.nextLine();
 				view.peek(peekRow, peekCol);
 			}
 			else if(ans.equals("C") || ans.equals("c"))
@@ -48,11 +73,11 @@ public class main {
 		}
 		if(isGameOver == false)
 		{
-			if(board.checkWinner().equals("Black"))
+			if(board.checkWinner().equals("B"))
 			{
 				view.gameOver(board.checkWinner());
 			}
-			else if(board.checkWinner().equals("Red"))
+			else if(board.checkWinner().equals("R"))
 			{
 				view.gameOver(board.checkWinner());
 			}

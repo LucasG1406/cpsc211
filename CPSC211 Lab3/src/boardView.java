@@ -34,14 +34,18 @@ public class boardView
 	}
 	public void gameOver(String currentPlayer)
 	{
-		if(currentPlayer.equals("Red"))
+		if(currentPlayer.equals("R"))
 		{
 			System.out.println("Black Wins!");
 		}
-		else if(currentPlayer.equals("Black"))
+		else if(currentPlayer.equals("B"))
 		{
 			System.out.println("Red Wins!");
 		}
+	}
+	public void illegal()
+	{
+		System.out.println("Illegal move!");
 	}
 
 }
