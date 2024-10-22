@@ -117,7 +117,15 @@ public class LascaBoard
     	{
     		return false;
     	}
+    	else if(oldR == newR)
+    	{
+    		return false;
+    	}
     	else if(newR > oldR + 1 || newC > oldC + 1)
+    	{
+    		return false;
+    	}
+    	else if(newR < oldR - 1 || newC < oldC - 1)
     	{
     		return false;
     	}
