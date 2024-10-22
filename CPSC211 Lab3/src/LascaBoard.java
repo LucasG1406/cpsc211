@@ -73,51 +73,55 @@ public class LascaBoard
     		return "X";
     	}
     }
-    public void move(int curRow, int curCol, int newRow, int newCol, String curPlay)
+    public boolean move(int curRow, int curCol, int newRow, int newCol, String curPlay)
     {
-    	if(checkMoveIllegal(curRow, curCol, newRow, newCol))
+    	if(checkIllegal(newRow, newCol, curRow, curCol))
     	{
     		if(board[newRow][newCol].isEmpty())
         	{
     			QueueImplementation<String> temp = board[curRow][curCol];
     			board[curRow][curCol] = board[newRow][newCol];
     			board[newRow][newCol] = temp;
+    			return true;
         	}
         	else
         	{
         		if(board[newRow][newCol].top().equals(curPlay))
         		{
-        			return;
+        			return false;
         		}
         		else
         		{
-        			
+        			if(board[newRow - (curRow - newRow)][newCol - (curCol - newCol)].isEmpty())
+        			{
+        				String temp = board[newRow][newCol].top();
+            			board[curRow][curCol].push(temp);
+            			board[newRow][newCol] .pop();
+            			QueueImplementation<String> temp2 = board[curRow][curCol];
+            			board[curRow][curCol] = board[newRow - (curRow - newRow)][newCol - (curCol - newCol)];
+            			board[newRow - (curRow - newRow)][newCol - (curCol - newCol)] = temp2;
+            			return true;
+        			}
         		}
         	}
     	}
-    	else
-    	{
-    		return;
-    	}
+    	return false;
     }
-    public boolean checkPieceIllegal(int i, int j, String curPlay)
+    public boolean checkIllegal(int newR, int newC, int oldR, int oldC)
     {
-    	if(board[i][j].top() != curPlay)
+    	if(newR > 6 || newR < 0 || newC > 6 || newC < 0)
+    	{
+    		return false;
+    	}
+    	else if(oldC == newC)
+    	{
+    		return false;
+    	}
+    	else if(newR > oldR + 1 || newC > oldC + 1)
     	{
     		return false;
     	}
     	return true;
-    }
-    public boolean checkMoveIllegal(int curRow, int curCol, int newRow, int newCol)
-    {
-    	if(newRow == curRow + 1 || newRow == curRow - 1 && newRow <= 6 || newRow >= 0)
-    	{
-    		if(newCol == curCol + 1 || newCol == curCol - 1 && newCol <= 6 || newCol >= 0)
-    		{
-    			return true;
-    		}
-    	}
-    	return false;
     }
     private void placeBlackPieces()
     {
@@ -165,5 +169,4 @@ public class LascaBoard
 			}
 		}
     }
-
 }

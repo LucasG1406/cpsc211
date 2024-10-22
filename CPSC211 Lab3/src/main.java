@@ -33,16 +33,27 @@ public class main {
 				curRow = scan.nextInt();
 				System.out.println("Enter col of piece you want to move: ");
 				curCol = scan.nextInt();
-				if(board.checkPieceIllegal(curRow, curCol, currentPlayer))
+				if(checkIllegal(curRow, curCol, currentPlayer, board))
 				{
 					System.out.println("Enter row of where you want to move: ");
 					newRow = scan.nextInt();
 					System.out.println("Enter col of where you want to move: ");
 					newCol = scan.nextInt();
 					scan.nextLine();
-					if(board.checkMoveIllegal(curRow, curCol, newRow, newCol))
+					if(board.move(curRow, curCol, newRow, newCol, currentPlayer) == true)
 					{
-						board.move(curRow, curCol, newRow, newCol, currentPlayer);
+						if(currentPlayer.equals("R"))
+						{
+							currentPlayer = "B";
+						}
+						else
+						{
+							currentPlayer = "R";
+						}
+					}
+					else
+					{
+						view.illegal();
 					}
 				}
 				else
@@ -84,6 +95,14 @@ public class main {
 		}
 		
 		
+	}
+	public boolean checkIllegal(int i, int j, String curPlay, LascaBoard board)
+	{
+		if(board.get(i, j).top() != curPlay)
+		{
+			return false;
+		}
+		return true;
 	}
 
 }
