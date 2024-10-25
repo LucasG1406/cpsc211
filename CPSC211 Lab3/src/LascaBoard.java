@@ -34,14 +34,6 @@ public class LascaBoard
     {
     	return board[i][j];
     }
-    public String peek(int i, int j)
-    {
-    	return "Top:" + board[i][j].elements() + ":Bottom";
-    }
-    public void push(int i, int j, String str)
-    {
-    	board[i][j].push(str);
-    }
     public String checkWinner()
     {
     	int redP = 0;
