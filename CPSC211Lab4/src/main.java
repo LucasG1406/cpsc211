@@ -14,8 +14,30 @@ public class main {
 		Scanner scan = new Scanner(System.in);
 		HashMap<batcaveStates, states> map = new HashMap<batcaveStates, states>();
 		statesModel mainModel = new statesModel();
-		elevator elv;
-		map.put(batcaveStates.Elevator, elv = new elevator(mainModel));
+		states elv = new elevator(mainModel);
+		states comp = new batcomputer(mainModel);
+		states mobile = new batmobile(mainModel);
+		states cell1 = new cell1(mainModel);
+		states cell2 = new cell2(mainModel);
+		states cell3 = new cell3(mainModel);
+		states rack = new costumeRack(mainModel);
+		states floor1 = new floor1(mainModel);
+		states floor2 = new floor2(mainModel);
+		states floor3 = new floor3(mainModel);
+		states train = new trainingArea(mainModel);
+		states troph = new trophieRoom(mainModel);
+		map.put(batcaveStates.Elevator, elv);
+		map.put(batcaveStates.batcomputer, comp);
+		map.put(batcaveStates.batmobile, mobile);
+		map.put(batcaveStates.cell1, cell1);
+		map.put(batcaveStates.cell2, cell2);
+		map.put(batcaveStates.cell3, cell3);
+		map.put(batcaveStates.costumeRack, rack);
+		map.put(batcaveStates.floor1, floor1);
+		map.put(batcaveStates.floor2, floor2);
+		map.put(batcaveStates.floor3, floor3);
+		map.put(batcaveStates.trainingArea, train);
+		map.put(batcaveStates.trophieRoom, troph);
 		while(mainModel.checkIfWin() == false)
 		{
 			System.out.println(map.get(mainModel.getCurrentState()).description());

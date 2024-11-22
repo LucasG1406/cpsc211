@@ -9,13 +9,13 @@ public class cell2 extends states {
 	@Override
 	public String description() {
 		// TODO Auto-generated method stub
-		return "This cell was originialy locked.\nYou notice your chest piece on the best.\nThere is a small sink and toilet.\nThose might have something in it.";
+		return "The cell is almost completly empty except for a dingy bed and some dust on everything.\nThere is a small sink and toilet.\nThose might have something in it.";
 	}
 
 	@Override
 	public String optionsPrint() {
 		// TODO Auto-generated method stub
-		return "1: Grab chest piece\n2: Check toilet\n3: Check sink\n4: Go back to the elevator";
+		return "1: Check the bed\n2: Check toilet\n3: Check sink\n4: Go back to the elevator";
 	}
 
 	@Override
@@ -23,15 +23,7 @@ public class cell2 extends states {
 		// TODO Auto-generated method stub
 		if(num == 1)
 		{
-			if(model.getChestPiece() == true)
-			{
-				return "You already found this item.";
-			}
-			else
-			{
-				model.foundChest();
-				return "You found the chest piece!";
-			}
+			return "There was nothing but some gross stains on the bed.";
 		}
 		else if(num == 2)
 		{
@@ -39,7 +31,7 @@ public class cell2 extends states {
 		}
 		else if(num == 3)
 		{
-			return "Theres nothing in it.";
+			return "You fund nothing in the sink except for a dead rat.";
 		}
 		else if(num == 4)
 		{

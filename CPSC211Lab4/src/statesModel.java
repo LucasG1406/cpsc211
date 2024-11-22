@@ -17,17 +17,20 @@ public class statesModel
 	{
 		currentState = newState;
 	}
+	
+	public batcaveStates getCurrentState()
+	{
+		return currentState;
+	}
+	
 	public void foundKey()
 	{
 		hasCell1Key = true;
 	}
+	
 	public boolean getKey()
 	{
 		return hasCell1Key;
-	}
-	public batcaveStates getCurrentState()
-	{
-		return currentState;
 	}
 	
 	public void foundCowel()

@@ -15,7 +15,7 @@ public class floor3 extends states {
 	@Override
 	public String optionsPrint() {
 		// TODO Auto-generated method stub
-		if(model.getKey() == true)
+		if(model.getKey() == false)
 		{
 			return "1: Go to cell 2\n2: Go to cell 3\n3: Go to elevator";
 		}
@@ -27,7 +27,7 @@ public class floor3 extends states {
 
 	@Override
 	public String enterCommand(int num) {
-		if(model.getKey() == true)
+		if(model.getKey() == false)
 		{
 			if(num == 1)
 			{
