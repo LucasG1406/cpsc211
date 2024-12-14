@@ -15,11 +15,12 @@ public class main {
 	public void go()
 	{
 		File file = openFile();
-//		for(int i = 0; i < file.list().length; i++)
-//		{
-//			graphSolve solve = new graphSolve(file.listFiles()[i]);
-//		}
-		graphSolve solve = new graphSolve(file.listFiles()[0]);
+		for(int i = 0; i < file.list().length; i++)
+		{
+			graphSolve solve = new graphSolve(file.listFiles()[i]);
+			System.out.println(solve.finish());
+		}
+		
 	}
 	private File openFile()
 	{

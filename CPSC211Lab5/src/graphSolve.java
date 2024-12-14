@@ -70,4 +70,12 @@ public class graphSolve
 		}
 		return false;
 	}
+	public String finish()
+	{
+		if(visited.size() == total)
+		{
+			return "Solved";
+		}
+		return "Impossible";
+	}
 }
