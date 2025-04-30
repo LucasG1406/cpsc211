@@ -6,7 +6,7 @@ public class main {
 
 	public static void main(String[] args) 
 	{
-		int N = 10000;
+		int N = 10;
 		int cons;
 		int threadTotals = 10;
 		int numTotal = 0;
@@ -31,9 +31,13 @@ public class main {
 			{
 				upperBound = upperBound + cons;
 			}
-			if (i == threadTotals - 1 && N % 2 == 1)
+			if (i == threadTotals - 1 && N % 2 == 1 && N != 1)
 			{
 				upperBound++;
+			}
+			if (i == threadTotals - 1 && N % 2 == 0)
+			{
+				upperBound = N;
 			}
 			addThread thread = new addThread(lowerBound, upperBound, nums);
 			threads.add(thread);
